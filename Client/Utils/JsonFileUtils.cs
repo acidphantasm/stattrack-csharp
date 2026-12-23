@@ -1,7 +1,8 @@
 ﻿namespace StattrackClient.Utils;
 
-using Newtonsoft.Json;
-using SPT.Common.Http;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using SPTushonka.Common.Http;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -10,6 +11,13 @@ using EFT.Communications;
 
 public static class JsonFileUtils
 {
+    private static readonly JsonSerializerOptions JsonOptions = new JsonSerializerOptions
+    {
+        IncludeFields = true,
+        PropertyNameCaseInsensitive = true,
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
+    };
+
     private static bool _hasLoadedFromServer;
     private static Dictionary<string, StatTrackData> WeaponInfoOutOfRaid { get; set; } = [];
     private static Dictionary<string, StatTrackData> WeaponInfoForRaid { get; set; } = [];
@@ -193,7 +201,7 @@ public static class JsonFileUtils
         try
         {
             var profile = Utility.GetPlayerProfile().ProfileId;
-            var jsonString = JsonConvert.SerializeObject(new RequestData { Data = WeaponInfoOutOfRaid, ProfileId = profile }, Formatting.None, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
+            var jsonString = JsonSerializer.Serialize(new RequestData { Data = WeaponInfoOutOfRaid, ProfileId = profile }, JsonOptions);
 
             await RequestHandler.PutJsonAsync("/stattrack/save", jsonString);
             WeaponInfoForRaid.Clear();
@@ -213,7 +221,7 @@ public static class JsonFileUtils
 
             var payload = await RequestHandler.GetJsonAsync("/stattrack/load");
             var retrievedData =
-                JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, StatTrackData>>>(payload);
+                JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, StatTrackData>>>(payload, JsonOptions);
 
             WeaponInfoOutOfRaid = retrievedData.TryGetValue(profile, out var value) ? value : new Dictionary<string, StatTrackData>();
             _hasLoadedFromServer = true;

@@ -1,7 +1,7 @@
 ﻿namespace StattrackClient.Patches;
 
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using System.Reflection;
 using EFT;
 using Utils;
@@ -53,6 +53,7 @@ internal class PlayerPatch2 : ModulePatch
     private static void PatchPostfix(Player __instance, EBodyPart bodyPart, float damage, DamageInfo damageInfo)
     {
         if (__instance.IsYourPlayer || damageInfo.DamageType != EDamageType.Bullet || damageInfo.DamageType.IsSelfInflicted()) return;
+        if (damageInfo.Player?.iPlayer?.IsYourPlayer != true || damageInfo.Weapon == null) return;
 
         var weapon = damageInfo.Weapon.Id;
         var weaponTpl = damageInfo.Weapon.TemplateId;

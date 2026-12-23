@@ -1,17 +1,19 @@
 ﻿using StattrackClient.Patches;
 using BepInEx;
 using BepInEx.Logging;
+using BepInEx.Unity.IL2CPP;
 
 namespace StattrackClient
 {
-    [BepInPlugin("com.acidphantasm.stattrack", "acidphantasm-StatTrack", "2.1.1")]
-    public class Plugin : BaseUnityPlugin
+    [BepInPlugin("com.acidphantasm.stattrack", "acidphantasm-StatTrack", "3.0.0")]
+    [BepInDependency("com.sptushonka.core")]
+    public class Plugin : BasePlugin
     {
         public static ManualLogSource LogSource;
 
-        internal void Awake()
+        public override void Load()
         {
-            LogSource = Logger;
+            LogSource = Log;
 
             new WeaponPatch().Enable();
             new WeaponOnShotPatch().Enable();

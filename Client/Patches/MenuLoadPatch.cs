@@ -1,11 +1,12 @@
 ﻿namespace StattrackClient.Patches;
 
 using System.Reflection;
-using System.Threading.Tasks;
+using Il2CppSystem.Threading.Tasks;
+using SPTushonka.Reflection.Il2Cpp;
 using Comfort.Common;
 using EFT;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using Utils;
 
 public class MenuLoadPatch : ModulePatch
@@ -18,7 +19,7 @@ public class MenuLoadPatch : ModulePatch
     [PatchPostfix]
     public static async void Postfix(Task<IResult> __result)
     {
-        await __result;
+        await __result.AsManaged();
         await JsonFileUtils.LoadFromServer();
     }
 }

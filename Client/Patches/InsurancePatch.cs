@@ -2,7 +2,7 @@
 
 using Utils;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using System.Reflection;
 using ChatShared;
 using EFT;
@@ -19,7 +19,7 @@ public class InsurancePatch : ModulePatch
     {
         if (message.HasRewards && message.Type == EMessageType.InsuranceReturn)
         {
-            JsonFileUtils.LoadFromServer();
+            _ = JsonFileUtils.LoadFromServer();
         }
     }
 }

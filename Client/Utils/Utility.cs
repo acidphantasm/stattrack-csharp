@@ -3,7 +3,7 @@
 using EFT.InventoryLogic;
 using Comfort.Common;
 using EFT;
-using SPT.Reflection.Utils;
+using SPTushonka.Reflection.Utils;
 
 public static class Utility
 {
@@ -34,7 +34,7 @@ public static class Utility
 
     public static void SafelyAddAttributeToList(RangedItemAttribute itemAttribute, Weapon __instance)
     {
-        if (itemAttribute.Base() != 0f)
+        if (itemAttribute.Base.Invoke() != 0f)
         {
             __instance.Attributes.Add(itemAttribute);
         }
